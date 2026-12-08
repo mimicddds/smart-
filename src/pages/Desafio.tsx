@@ -1,18 +1,21 @@
+
 import { useState } from "react"
 
-type DesafioProps = {
+type Props = {
   onVoltarModulos: () => void
   onVoltarDashboard: () => void
+  onAbrirLaboratorio: () => void
 }
 
-function Desafio({
+export default function Desafio({
   onVoltarModulos,
   onVoltarDashboard,
-}: DesafioProps) {
-  const [resposta, setResposta] = useState("")
+  onAbrirLaboratorio,
+}: Props) {
+  const [resposta, setResposta] = useState<string | null>(null)
   const [confirmado, setConfirmado] = useState(false)
 
-  const respostaCorreta = resposta === "B"
+  const correta = resposta === "B"
 
   function confirmarResposta() {
     if (!resposta) return
@@ -20,112 +23,116 @@ function Desafio({
   }
 
   function tentarNovamente() {
-    setResposta("")
+    setResposta(null)
     setConfirmado(false)
   }
 
   return (
-    <main className="min-h-screen bg-[#080808] text-white p-6 md:p-10">
-      {/* CABEÇALHO */}
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-800 pb-6">
-        
-<div className="mx-auto mt-5 flex max-w-3xl flex-wrap gap-3">
-  <button
-    type="button"
-    onClick={onVoltarModulos}
-    className="border border-gray-700 px-4 py-3 text-xs tracking-widest text-gray-300 transition hover:border-white hover:text-white"
-  >
-    &lt; VOLTAR AOS MÓDULOS
-  </button>
+    <main className="min-h-screen bg-[#080C14] px-6 py-8 text-[#E5F3FF]">
+      <div className="mx-auto max-w-5xl">
+        <header className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="mb-2 text-xs tracking-[0.3em] text-[#19C8F5]">
+              SECURITY_SMART // TRAINING
+            </p>
 
-  <button
-    type="button"
-    onClick={onVoltarDashboard}
-    className="border border-gray-700 px-4 py-3 text-xs tracking-widest text-gray-300 transition hover:border-white hover:text-white"
-  >
-    &lt; VOLTAR AO PAINEL
-  </button>
-</div>
+            <h1 className="text-3xl font-bold tracking-wider">
+              DESAFIO <span className="text-[#19C8F5]">01</span>
+            </h1>
 
-        <div>
-          <h1 className="text-xl font-bold tracking-[0.2em]">
-            SECURITY<span className="text-gray-500">_</span>SMART
-          </h1>
-          <p className="mt-2 text-[10px] tracking-[0.25em] text-gray-500">
-            TRAINING_SYSTEM // MODULE_01
-          </p>
-        </div>
+            <p className="mt-2 text-sm text-[#8FA3BC]">
+              MÓDULO: PHISHING
+            </p>
+          </div>
 
-        <div className="border border-gray-700 px-4 py-3">
-          <p className="text-[10px] tracking-widest text-gray-500">
-            RECOMPENSA
-          </p>
-          <p className="mt-1 font-bold">+100 XP</p>
-        </div>
-      </header>
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={onVoltarDashboard}
+              className="border border-[#26364D] px-5 py-3 text-xs tracking-wider text-[#A8B8CC] transition hover:border-[#19C8F5] hover:text-[#19C8F5]"
+            >
+              ← VOLTAR AO PAINEL
+            </button>
 
-      {/* CONTEÚDO */}
-      <section className="mx-auto mt-10 max-w-3xl">
-        <div className="mb-6 flex items-center gap-3 text-xs tracking-widest text-gray-500">
-          <span>MODULO_01</span>
-          <span>//</span>
-          <span className="text-white">PHISHING</span>
-        </div>
+            <button
+              onClick={onVoltarModulos}
+              className="border border-[#26364D] px-5 py-3 text-xs tracking-wider text-[#A8B8CC] transition hover:border-[#19C8F5] hover:text-[#19C8F5]"
+            >
+              ← VOLTAR AOS MÓDULOS
+            </button>
+          </div>
+        </header>
 
-        <h2 className="text-2xl font-bold tracking-widest md:text-3xl">
-          ANALISE A MENSAGEM
-        </h2>
+        <section className="mb-8 border border-[#26364D] bg-[#0B1524] p-5">
+          <div className="mb-3 flex justify-between text-xs tracking-wider">
+            <span className="text-[#8FA3BC]">PROGRESSO DA MISSÃO</span>
+            <span className="text-[#19C8F5]">01 / 01</span>
+          </div>
 
-        <p className="mt-3 text-sm leading-6 text-gray-400">
-          Você recebeu o e-mail abaixo. Analise os detalhes e identifique
-          a atitude mais segura.
-        </p>
+          <div className="h-2 w-full bg-[#172438]">
+            <div className="h-full w-full bg-[#19C8F5]" />
+          </div>
+        </section>
 
-        {/* E-MAIL SIMULADO */}
-        <div className="mt-8 border border-gray-700 bg-[#101010]">
-          <div className="flex items-center justify-between border-b border-gray-800 px-5 py-4">
-            <span className="text-xs tracking-widest text-gray-400">
-              INCOMING_MESSAGE.eml
+        <section className="border border-[#26364D] bg-[#0B1524] p-6 md:p-8">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <span className="border border-[#19C8F5]/40 px-3 py-1 text-xs text-[#19C8F5]">
+              SIMULAÇÃO INTERATIVA
             </span>
-            <span className="text-[10px] text-gray-500">
-              SIMULAÇÃO EDUCACIONAL
+
+            <span className="text-xs text-[#8FA3BC]">
+              DIFICULDADE: INICIANTE
             </span>
           </div>
 
-          <div className="space-y-3 p-5 text-sm">
-            <p>
-              <span className="text-gray-500">DE:</span>{" "}
-              suporte@banc0-seguro.example
-            </p>
-            <p>
-              <span className="text-gray-500">ASSUNTO:</span>{" "}
-              URGENTE — Verifique sua conta
-            </p>
+          <h2 className="mb-3 text-2xl font-bold">
+            ANALISE A MENSAGEM
+          </h2>
 
-            <div className="my-5 border-l-2 border-gray-600 pl-4 leading-7 text-gray-300">
-              Identificamos uma atividade incomum na sua conta.
-              <br />
-              Para evitar restrições, confirme seus dados imediatamente
-              acessando o link abaixo.
-              <br />
-              <span className="text-gray-500 underline">
-                [ LINK DE VERIFICAÇÃO SIMULADO ]
-              </span>
+          <p className="mb-8 text-sm leading-6 text-[#8FA3BC]">
+            Você recebeu a mensagem abaixo. Analise o conteúdo e escolha
+            a atitude mais segura antes de realizar qualquer ação.
+          </p>
+
+          <div className="mb-8 border border-[#26364D] bg-[#080C14]">
+            <div className="border-b border-[#26364D] px-5 py-4">
+              <p className="text-xs text-[#8FA3BC]">REMETENTE</p>
+              <p className="mt-1 break-all text-sm text-[#E5F3FF]">
+                suporte-conta@exemplo-suspeito.com
+              </p>
             </div>
 
-            <p className="text-xs text-gray-500">
-              SYSTEM_NOTE: Não acesse links reais durante este treinamento.
-            </p>
-          </div>
-        </div>
+            <div className="border-b border-[#26364D] px-5 py-4">
+              <p className="text-xs text-[#8FA3BC]">ASSUNTO</p>
+              <p className="mt-1 text-sm font-semibold text-[#E5F3FF]">
+                URGENTE: sua conta será bloqueada!
+              </p>
+            </div>
 
-        {/* ALTERNATIVAS */}
-        <div className="mt-8">
-          <h3 className="text-sm font-bold tracking-widest">
-            QUAL É A ATITUDE MAIS SEGURA?
+            <div className="px-5 py-6">
+              <p className="mb-4 text-sm leading-6 text-[#A8B8CC]">
+                Prezado usuário,
+              </p>
+
+              <p className="mb-4 text-sm leading-6 text-[#A8B8CC]">
+                Detectamos um problema na sua conta. Para evitar o bloqueio
+                imediato, confirme seus dados clicando no link abaixo.
+              </p>
+
+              <div className="mb-5 inline-block border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+                CONFIRMAR DADOS AGORA
+              </div>
+
+              <p className="text-xs text-[#8FA3BC]">
+                Esta mensagem é uma simulação educacional.
+              </p>
+            </div>
+          </div>
+
+          <h3 className="mb-4 text-sm font-semibold tracking-wider">
+            QUAL É A AÇÃO MAIS SEGURA?
           </h3>
 
-          <div className="mt-4 space-y-3">
+          <div className="space-y-3">
             {[
               {
                 id: "A",
@@ -134,83 +141,120 @@ function Desafio({
               {
                 id: "B",
                 texto:
-                  "Não clicar e verificar a solicitação por um canal oficial.",
+                  "Não clicar. Verificar a mensagem e acessar o serviço por um canal oficial.",
               },
               {
                 id: "C",
-                texto: "Responder ao e-mail enviando meus dados pessoais.",
+                texto: "Responder ao e-mail solicitando mais informações.",
               },
-            ].map((opcao) => (
-              <button
-                key={opcao.id}
-                type="button"
-                disabled={confirmado}
-                onClick={() => setResposta(opcao.id)}
-                className={`w-full border p-4 text-left transition ${
-                  resposta === opcao.id
-                    ? "border-white bg-white/10"
-                    : "border-gray-800 bg-[#0c0c0c] hover:border-gray-500"
-                } ${
-                  confirmado ? "cursor-default" : "cursor-pointer"
+            ].map((opcao) => {
+              const selecionada = resposta === opcao.id
+
+              return (
+                <button
+                  key={opcao.id}
+                  onClick={() => {
+                    if (!confirmado) setResposta(opcao.id)
+                  }}
+                  disabled={confirmado}
+                  className={`flex w-full items-start gap-4 border p-4 text-left transition ${
+                    selecionada
+                      ? "border-[#19C8F5] bg-[#111D30]"
+                      : "border-[#26364D] bg-[#080C14] hover:border-[#19C8F5]/60"
+                  } ${confirmado ? "cursor-default" : "cursor-pointer"}`}
+                >
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center border text-sm ${
+                      selecionada
+                        ? "border-[#19C8F5] text-[#19C8F5]"
+                        : "border-[#26364D] text-[#8FA3BC]"
+                    }`}
+                  >
+                    {opcao.id}
+                  </span>
+
+                  <span className="pt-1 text-sm leading-6 text-[#A8B8CC]">
+                    {opcao.texto}
+                  </span>
+                </button>
+              )
+            })}
+          </div>
+
+          {confirmado && (
+            <div
+              className={`mt-6 border p-5 ${
+                correta
+                  ? "border-[#00CFA6]/40 bg-[#00CFA6]/5"
+                  : "border-red-500/40 bg-red-500/5"
+              }`}
+            >
+              <h3
+                className={`mb-2 font-bold ${
+                  correta ? "text-[#00CFA6]" : "text-red-400"
                 }`}
               >
-                <span className="mr-4 text-xs text-gray-500">
-                  [{opcao.id}]
-                </span>
-                <span className="text-sm leading-6">{opcao.texto}</span>
+                {correta ? "MISSÃO CONCLUÍDA!" : "RESPOSTA INCORRETA"}
+              </h3>
+
+              <p className="text-sm leading-6 text-[#A8B8CC]">
+                {correta
+                  ? "Excelente! Mensagens com urgência, remetentes suspeitos e links para confirmar dados podem indicar phishing. Acesse serviços diretamente pelos canais oficiais."
+                  : "A mensagem apresenta sinais de phishing, como urgência, ameaça de bloqueio e solicitação para clicar em um link. O mais seguro é não clicar e verificar pelo canal oficial."}
+              </p>
+
+              {correta && (
+                <p className="mt-4 text-sm font-bold text-[#19C8F5]">
+                  RECOMPENSA: +100 XP
+                </p>
+              )}
+            </div>
+          )}
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            {!confirmado ? (
+              <button
+                onClick={confirmarResposta}
+                disabled={!resposta}
+                className="bg-[#19C8F5] px-6 py-3 text-sm font-bold tracking-wider text-[#080C14] transition hover:bg-[#7BE3FF] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                CONFIRMAR RESPOSTA
               </button>
-            ))}
+            ) : (
+              <>
+                {!correta && (
+                  <button
+                    onClick={tentarNovamente}
+                    className="border border-[#19C8F5] px-6 py-3 text-sm font-bold tracking-wider text-[#19C8F5] transition hover:bg-[#19C8F5]/10"
+                  >
+                    TENTAR NOVAMENTE
+                  </button>
+                )}
+
+                {correta && (
+                  <button
+                    onClick={onAbrirLaboratorio}
+                    className="bg-[#19C8F5] px-6 py-3 text-sm font-bold tracking-wider text-[#080C14] transition hover:bg-[#7BE3FF]"
+                  >
+                    INICIAR LABORATÓRIO LINUX →
+                  </button>
+                )}
+
+                <button
+                  onClick={onVoltarModulos}
+                  className="border border-[#26364D] px-6 py-3 text-sm font-bold tracking-wider text-[#A8B8CC] transition hover:border-[#19C8F5] hover:text-[#19C8F5]"
+                >
+                  VOLTAR AOS MÓDULOS
+                </button>
+              </>
+            )}
           </div>
-        </div>
+        </section>
 
-        {/* CONFIRMAR */}
-        {!confirmado ? (
-          <button
-            type="button"
-            onClick={confirmarResposta}
-            disabled={!resposta}
-            className="mt-6 w-full bg-white px-6 py-4 text-sm font-bold tracking-widest text-black transition hover:bg-gray-300 disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-400"
-          >
-            &gt; CONFIRMAR_RESPOSTA
-          </button>
-        ) : (
-          <div className="mt-6 border border-gray-700 bg-[#101010] p-6">
-            <p className="text-xs tracking-widest text-gray-500">
-              RESULTADO_DA_ANÁLISE
-            </p>
-
-            <h3 className="mt-3 text-xl font-bold tracking-widest">
-              {respostaCorreta
-                ? "RESPOSTA CORRETA"
-                : "RESPOSTA INCORRETA"}
-            </h3>
-
-            <p className="mt-3 text-sm leading-6 text-gray-300">
-              {respostaCorreta
-                ? "Boa! Você identificou a atitude mais segura. Verifique solicitações suspeitas por canais oficiais e nunca confie apenas na urgência de uma mensagem."
-                : "Mensagens que exigem ação imediata e solicitam dados merecem cautela. Não clique no link; verifique a solicitação por um canal oficial."}
-            </p>
-
-            <p className="mt-4 text-sm font-bold tracking-widest">
-              {respostaCorreta ? "+100 XP" : "+0 XP"}
-            </p>
-
-            <button
-              type="button"
-              onClick={tentarNovamente}
-              className="mt-6 border border-gray-600 px-5 py-3 text-xs tracking-widest transition hover:bg-white hover:text-black"
-            >
-              &gt; TENTAR_NOVAMENTE
-            </button>
-          </div>
-        )}
-      </section>
-
-      <footer className="mx-auto mt-12 max-w-3xl border-t border-gray-800 pt-5 text-[10px] tracking-widest text-gray-600">
-        SECURITY_SMART // CYBERSECURITY_AWARENESS_TRAINING
-      </footer>
+        <footer className="mt-6 text-center text-xs tracking-wider text-[#52647B]">
+          SECURITY_SMART // PROTECT INFORMATION // BUILD KNOWLEDGE
+        </footer>
+      </div>
     </main>
   )
 }
-
-export default Desafio

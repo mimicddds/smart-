@@ -1,4 +1,4 @@
-
+﻿
 import { useState } from "react"
 
 type ModulosProps = {
@@ -6,304 +6,464 @@ type ModulosProps = {
   onAbrirDesafio: () => void
 }
 
-const modulos = [
+type Aula = {
+  titulo: string
+  descricao: string
+  duracao: string
+}
+
+type Modulo = {
+  id: number
+  titulo: string
+  descricao: string
+  categoria: string
+  nivel: string
+  duracao: string
+  aulas: Aula[]
+}
+
+const modulos: Modulo[] = [
   {
     id: 1,
     titulo: "PHISHING",
-    descricao: "Identifique mensagens, links e solicitações suspeitas.",
+    descricao:
+      "Aprenda a reconhecer mensagens fraudulentas, links suspeitos e tentativas de roubo de informações.",
+    categoria: "SECURITY AWARENESS",
     nivel: "INICIANTE",
-    capitulos: [
+    duracao: "25 MIN",
+    aulas: [
       {
-        titulo: "O que é phishing?",
-        conteudo:
-          "Phishing é uma tentativa de enganar pessoas para obter informações ou induzi-las a realizar ações inseguras. Essas tentativas podem chegar por e-mail, mensagens ou páginas falsas.",
-        objetivo:
-          "Reconhecer os sinais de uma tentativa de phishing.",
+        titulo: "Introdução ao Phishing",
+        descricao: "Entenda o conceito e os objetivos desse tipo de fraude.",
+        duracao: "5 min",
       },
       {
-        titulo: "Sinais de alerta",
-        conteudo:
-          "Urgência exagerada, remetentes desconhecidos, endereços estranhos e pedidos de informações confidenciais são sinais que merecem atenção.",
-        objetivo:
-          "Analisar uma mensagem e identificar possíveis sinais de risco.",
+        titulo: "Identificando mensagens suspeitas",
+        descricao: "Reconheça sinais de alerta em e-mails e mensagens.",
+        duracao: "8 min",
       },
       {
-        titulo: "Como se proteger",
-        conteudo:
-          "Evite abrir links suspeitos. Confirme solicitações por canais oficiais e nunca forneça senhas em resposta a mensagens inesperadas.",
-        objetivo:
-          "Escolher uma resposta segura diante de uma mensagem suspeita.",
+        titulo: "Links, anexos e remetentes",
+        descricao: "Aprenda a avaliar mensagens antes de interagir.",
+        duracao: "7 min",
+      },
+      {
+        titulo: "Proteção contra Phishing",
+        descricao: "Conheça boas práticas para proteger suas contas.",
+        duracao: "5 min",
       },
     ],
   },
   {
     id: 2,
     titulo: "SENHAS E AUTENTICAÇÃO",
-    descricao: "Aprenda a proteger contas e credenciais.",
+    descricao:
+      "Descubra como proteger contas, criar senhas seguras e utilizar autenticação multifator.",
+    categoria: "ACCOUNT SECURITY",
     nivel: "INICIANTE",
-    capitulos: [
+    duracao: "30 MIN",
+    aulas: [
       {
-        titulo: "Criando senhas seguras",
-        conteudo:
-          "Senhas longas e únicas ajudam a proteger suas contas. Evite reutilizar a mesma senha em diferentes serviços.",
-        objetivo: "Reconhecer boas práticas para criar senhas.",
+        titulo: "Como funciona a autenticação",
+        descricao: "Conheça os fatores de autenticação e sua importância.",
+        duracao: "6 min",
+      },
+      {
+        titulo: "Senhas fortes e únicas",
+        descricao: "Entenda como criar e armazenar senhas com segurança.",
+        duracao: "8 min",
       },
       {
         titulo: "Autenticação multifator",
-        conteudo:
-          "A autenticação multifator acrescenta uma etapa de verificação além da senha, oferecendo uma camada extra de proteção.",
-        objetivo: "Entender por que uma segunda etapa de verificação ajuda.",
+        descricao: "Aprenda como MFA aumenta a proteção das contas.",
+        duracao: "8 min",
       },
       {
-        titulo: "Proteção das contas",
-        conteudo:
-          "Não compartilhe códigos de autenticação e desconfie de solicitações inesperadas para confirmar seu acesso.",
-        objetivo: "Selecionar medidas para proteger uma conta.",
+        titulo: "Gerenciadores de senhas",
+        descricao: "Conheça ferramentas para organizar credenciais.",
+        duracao: "8 min",
       },
     ],
   },
   {
     id: 3,
     titulo: "ENGENHARIA SOCIAL",
-    descricao: "Entenda como a manipulação pode gerar riscos digitais.",
-    nivel: "INICIANTE",
-    capitulos: [
+    descricao:
+      "Entenda como manipulações psicológicas são utilizadas para obter informações ou acesso.",
+    categoria: "HUMAN SECURITY",
+    nivel: "INTERMEDIÁRIO",
+    duracao: "35 MIN",
+    aulas: [
       {
-        titulo: "Como funciona a manipulação",
-        conteudo:
-          "Engenharia social utiliza estratégias de persuasão para levar alguém a revelar informações ou executar ações sem a devida verificação.",
-        objetivo: "Reconhecer situações de manipulação.",
+        titulo: "O fator humano na segurança",
+        descricao: "Entenda por que pessoas são alvo de ataques.",
+        duracao: "7 min",
       },
       {
-        titulo: "Urgência e confiança",
-        conteudo:
-          "Mensagens que pressionam por uma decisão imediata ou fingem vir de alguém conhecido devem ser verificadas com cuidado.",
-        objetivo: "Identificar sinais de pressão indevida.",
+        titulo: "Técnicas de manipulação",
+        descricao: "Reconheça urgência, autoridade e pressão emocional.",
+        duracao: "10 min",
       },
       {
-        titulo: "Tomando decisões seguras",
-        conteudo:
-          "Pare, confira a identidade de quem fez o pedido e use um canal confiável antes de compartilhar informações.",
-        objetivo: "Aplicar um procedimento seguro de verificação.",
+        titulo: "Pretexting e impersonação",
+        descricao: "Identifique situações de falsa identidade.",
+        duracao: "8 min",
+      },
+      {
+        titulo: "Como se proteger",
+        descricao: "Aprenda a verificar solicitações e reportar incidentes.",
+        duracao: "10 min",
       },
     ],
   },
   {
     id: 4,
     titulo: "CONTENT INJECTION",
-    descricao: "Explore riscos relacionados à entrada e interpretação de conteúdo.",
-    nivel: "PROGRESSIVO",
-    capitulos: [
+    descricao:
+      "Conheça os riscos de conteúdos não confiáveis e a importância da validação de dados.",
+    categoria: "WEB SECURITY",
+    nivel: "INTERMEDIÁRIO",
+    duracao: "40 MIN",
+    aulas: [
       {
-        titulo: "Fundamentos de Content Injection",
-        conteudo:
-          "Content Injection ocorre quando conteúdo inserido em um sistema altera inesperadamente o conteúdo ou o comportamento apresentado. Os riscos dependem do contexto da aplicação.",
-        objetivo: "Compreender o conceito e reconhecer situações de risco.",
+        titulo: "Introdução à segurança web",
+        descricao: "Conheça os principais riscos de aplicações web.",
+        duracao: "8 min",
       },
       {
-        titulo: "Entradas não confiáveis",
-        conteudo:
-          "Dados fornecidos por usuários precisam ser tratados com cuidado. Uma aplicação não deve presumir que toda entrada é segura.",
-        objetivo: "Identificar pontos em que entradas precisam ser verificadas.",
+        titulo: "Entrada de dados não confiável",
+        descricao: "Entenda por que validar dados é fundamental.",
+        duracao: "10 min",
       },
       {
-        titulo: "Validação e prevenção",
-        conteudo:
-          "Validação de entradas, codificação adequada de saída e APIs seguras ajudam a reduzir riscos, conforme o contexto da aplicação.",
-        objetivo: "Escolher medidas de prevenção adequadas.",
+        titulo: "Contexto e interpretação de conteúdo",
+        descricao: "Conheça os riscos de conteúdo interpretado indevidamente.",
+        duracao: "10 min",
       },
       {
-        titulo: "Missão final",
-        conteudo:
-          "Reúna os conceitos aprendidos para analisar um cenário fictício e selecionar as medidas de proteção mais adequadas.",
-        objetivo: "Aplicar os conceitos em um cenário controlado.",
+        titulo: "Prevenção e boas práticas",
+        descricao: "Conheça princípios de desenvolvimento seguro.",
+        duracao: "12 min",
       },
     ],
   },
 ]
 
 function Modulos({ onVoltar, onAbrirDesafio }: ModulosProps) {
-  const [moduloSelecionado, setModuloSelecionado] = useState<number | null>(
-    null,
-  )
-  const [capituloSelecionado, setCapituloSelecionado] = useState<number | null>(
-    null,
-  )
+  const [moduloSelecionado, setModuloSelecionado] =
+    useState<Modulo | null>(null)
 
-  const modulo = modulos.find((item) => item.id === moduloSelecionado)
-  const capitulo = modulo?.capitulos[capituloSelecionado ?? 0]
+  const [aulaSelecionada, setAulaSelecionada] = useState<number | null>(null)
 
-  function selecionarModulo(id: number) {
-    setModuloSelecionado(id)
-    setCapituloSelecionado(null)
+  function voltarCatalogo() {
+    setModuloSelecionado(null)
+    setAulaSelecionada(null)
   }
 
   return (
-    <main className="min-h-screen bg-[#080808] p-6 text-white md:p-10">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-800 pb-6">
-        <div>
-          <h1 className="text-xl font-bold tracking-[0.2em]">
-            SECURITY<span className="text-gray-500">_</span>SMART
-          </h1>
-          <p className="mt-2 text-[10px] tracking-[0.25em] text-gray-500">
-            LEARNING_SYSTEM // KNOWLEDGE_BASE
-          </p>
-        </div>
+    <main className="min-h-screen bg-[#080C14] px-6 py-8 text-[#E5F3FF]">
+      <div className="mx-auto max-w-7xl">
 
-        <button
-          type="button"
-          onClick={onVoltar}
-          className="border border-gray-700 px-4 py-3 text-xs tracking-widest hover:bg-white hover:text-black"
-        >
-          &lt; VOLTAR_AO_PAINEL
-        </button>
-      </header>
-
-      <section className="mx-auto mt-10 max-w-6xl">
-        <p className="text-xs tracking-[0.25em] text-gray-500">
-          ACADEMIA // MÓDULOS
-        </p>
-        <h2 className="mt-3 text-2xl font-bold tracking-widest md:text-3xl">
-          BASE DE CONHECIMENTO
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-400">
-          Escolha um módulo, estude os capítulos e coloque seu conhecimento
-          em prática no desafio ao final.
-        </p>
-
-        {!modulo && (
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {modulos.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => selecionarModulo(item.id)}
-                className="border border-gray-800 bg-[#101010] p-5 text-left transition hover:border-gray-400"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs tracking-widest text-gray-500">
-                    MODULE_{String(item.id).padStart(2, "0")}
-                  </span>
-                  <span className="text-[10px] text-gray-500">
-                    {item.nivel}
-                  </span>
-                </div>
-
-                <h3 className="mt-5 text-lg font-bold tracking-widest">
-                  {item.titulo}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-gray-400">
-                  {item.descricao}
-                </p>
-                <div className="mt-6 flex items-center justify-between border-t border-gray-800 pt-4 text-xs">
-                  <span className="text-gray-500">
-                    {item.capitulos.length} CAPÍTULOS
-                  </span>
-                  <span className="font-bold tracking-widest">
-                    ACESSAR &gt;
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        )}
-
-        {modulo && (
-          <div className="mt-8">
-            <button
-              type="button"
-              onClick={() => {
-                setModuloSelecionado(null)
-                setCapituloSelecionado(null)
-              }}
-              className="text-xs tracking-widest text-gray-400 hover:text-white"
-            >
-              &lt; TODOS_OS_MÓDULOS
-            </button>
-
-            <h3 className="mt-5 text-xl font-bold tracking-widest">
-              {modulo.titulo}
-            </h3>
-            <p className="mt-2 text-sm text-gray-400">
-              {modulo.descricao}
+        {/* HEADER */}
+        <header className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="mb-2 text-xs tracking-[0.3em] text-[#19C8F5]">
+              SECURITY_SMART // ACADEMY
             </p>
 
-            <div className="mt-6 grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
-              <div className="space-y-3">
-                {modulo.capitulos.map((item, index) => (
-                  <button
-                    key={item.titulo}
-                    type="button"
-                    onClick={() => setCapituloSelecionado(index)}
-                    className={`w-full border p-4 text-left ${
-                      capituloSelecionado === index
-                        ? "border-white bg-white/10"
-                        : "border-gray-800 bg-[#101010] hover:border-gray-500"
-                    }`}
-                  >
-                    <p className="text-[10px] tracking-widest text-gray-500">
-                      CAPÍTULO_{String(index + 1).padStart(2, "0")}
-                    </p>
-                    <p className="mt-2 text-sm font-bold">{item.titulo}</p>
-                  </button>
-                ))}
+            <h1 className="text-3xl font-bold tracking-wider">
+              {moduloSelecionado ? (
+                <>
+                  COURSE <span className="text-[#19C8F5]">DETAILS</span>
+                </>
+              ) : (
+                <>
+                  LEARNING <span className="text-[#19C8F5]">PATHS</span>
+                </>
+              )}
+            </h1>
+
+            <p className="mt-2 text-sm text-[#8FA3BC]">
+              {moduloSelecionado
+                ? "Explore o conteúdo e avance em sua jornada."
+                : "Aprenda. Pratique. Evolua."}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={onVoltar}
+              className="border border-[#26364D] px-5 py-3 text-xs tracking-wider text-[#A8B8CC] transition hover:border-[#19C8F5] hover:text-[#19C8F5]"
+            >
+              ← VOLTAR AO PAINEL
+            </button>
+
+            {moduloSelecionado && (
+              <button
+                onClick={voltarCatalogo}
+                className="border border-[#26364D] px-5 py-3 text-xs tracking-wider text-[#A8B8CC] transition hover:border-[#19C8F5] hover:text-[#19C8F5]"
+              >
+                ← CATÁLOGO
+              </button>
+            )}
+          </div>
+        </header>
+
+        {!moduloSelecionado ? (
+          <>
+            {/* RESUMO */}
+            <section className="mb-8 grid gap-4 md:grid-cols-3">
+              <div className="border border-[#26364D] bg-[#0B1524] p-5">
+                <p className="text-xs tracking-widest text-[#8FA3BC]">
+                  CURSOS DISPONÍVEIS
+                </p>
+                <p className="mt-3 text-3xl font-bold text-[#19C8F5]">
+                  {modulos.length}
+                </p>
               </div>
 
-              <article className="border border-gray-800 bg-[#101010] p-5 md:p-7">
-                {capitulo ? (
-                  <>
-                    <p className="text-[10px] tracking-widest text-gray-500">
-                      CONTEÚDO_DO_CAPÍTULO
-                    </p>
-                    <h4 className="mt-4 text-xl font-bold">
-                      {capitulo.titulo}
-                    </h4>
-                    <p className="mt-4 text-sm leading-7 text-gray-300">
-                      {capitulo.conteudo}
-                    </p>
+              <div className="border border-[#26364D] bg-[#0B1524] p-5">
+                <p className="text-xs tracking-widest text-[#8FA3BC]">
+                  AULAS NO CATÁLOGO
+                </p>
+                <p className="mt-3 text-3xl font-bold text-[#19C8F5]">
+                  {modulos.reduce(
+                    (total, modulo) => total + modulo.aulas.length,
+                    0
+                  )}
+                </p>
+              </div>
 
-                    <div className="mt-6 border-l-2 border-gray-600 pl-4">
-                      <p className="text-xs tracking-widest text-gray-500">
-                        OBJETIVO_DE_APRENDIZAGEM
-                      </p>
-                      <p className="mt-2 text-sm leading-6 text-gray-300">
-                        {capitulo.objetivo}
+              <div className="border border-[#26364D] bg-[#0B1524] p-5">
+                <p className="text-xs tracking-widest text-[#8FA3BC]">
+                  TRILHA ATUAL
+                </p>
+                <p className="mt-3 text-xl font-bold">
+                  CYBERSECURITY BASICS
+                </p>
+              </div>
+            </section>
+
+            {/* TRILHA */}
+            <section className="mb-10 border border-[#19C8F5]/30 bg-[#0B1524] p-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <p className="mb-2 text-xs tracking-widest text-[#19C8F5]">
+                    LEARNING PATH // 01
+                  </p>
+
+                  <h2 className="text-2xl font-bold">
+                    Cybersecurity Fundamentals
+                  </h2>
+
+                  <p className="mt-2 max-w-2xl text-sm leading-6 text-[#8FA3BC]">
+                    Construa sua base em segurança digital. Explore os cursos,
+                    estude os conceitos e teste seus conhecimentos.
+                  </p>
+                </div>
+
+                <span className="border border-[#19C8F5]/40 px-4 py-2 text-xs text-[#19C8F5]">
+                  INICIANTE → INTERMEDIÁRIO
+                </span>
+              </div>
+            </section>
+
+            {/* CATÁLOGO */}
+            <section>
+              <div className="mb-5 flex items-center justify-between">
+                <h2 className="text-lg font-bold tracking-wider">
+                  COURSE CATALOG
+                </h2>
+
+                <span className="text-xs text-[#8FA3BC]">
+                  {modulos.length} CURSOS
+                </span>
+              </div>
+
+              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                {modulos.map((modulo) => (
+                  <article
+                    key={modulo.id}
+                    className="flex flex-col border border-[#26364D] bg-[#0B1524] transition hover:border-[#19C8F5]/60"
+                  >
+                    <div className="border-b border-[#26364D] bg-[#111D30] p-5">
+                      <div className="mb-4 flex items-center justify-between">
+                        <span className="text-xs tracking-widest text-[#19C8F5]">
+                          MODULE // {String(modulo.id).padStart(2, "0")}
+                        </span>
+
+                        <span className="border border-[#26364D] px-2 py-1 text-[10px] text-[#8FA3BC]">
+                          {modulo.nivel}
+                        </span>
+                      </div>
+
+                      <h3 className="text-xl font-bold">
+                        {modulo.titulo}
+                      </h3>
+
+                      <p className="mt-2 text-xs tracking-wider text-[#8FA3BC]">
+                        {modulo.categoria}
                       </p>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={onAbrirDesafio}
-                      className="mt-7 w-full bg-white px-5 py-4 text-xs font-bold tracking-widest text-black hover:bg-gray-300"
-                    >
-                      &gt; INICIAR_ATIVIDADE_PRÁTICA
-                    </button>
-                    <p className="mt-3 text-xs leading-5 text-gray-500">
-                      A atividade prática atual é demonstrativa. Os desafios
-                      específicos de cada capítulo serão implementados nas
-                      próximas etapas.
-                    </p>
-                  </>
-                ) : (
-                  <div className="flex min-h-64 flex-col justify-center">
-                    <p className="text-xs tracking-widest text-gray-500">
-                      AGUARDANDO_SELEÇÃO
-                    </p>
-                    <p className="mt-3 text-sm leading-6 text-gray-400">
-                      Selecione um capítulo para acessar o conteúdo e seu
-                      objetivo de aprendizagem.
+                    <div className="flex flex-1 flex-col p-5">
+                      <p className="mb-6 text-sm leading-6 text-[#A8B8CC]">
+                        {modulo.descricao}
+                      </p>
+
+                      <div className="mb-5 flex items-center justify-between text-xs text-[#8FA3BC]">
+                        <span>{modulo.aulas.length} AULAS</span>
+                        <span>{modulo.duracao}</span>
+                      </div>
+
+                      <button
+                        onClick={() => setModuloSelecionado(modulo)}
+                        className="mt-auto w-full border border-[#19C8F5] py-3 text-xs font-bold tracking-widest text-[#19C8F5] transition hover:bg-[#19C8F5] hover:text-[#080C14]"
+                      >
+                        EXPLORAR MÓDULO →
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </>
+        ) : (
+          <>
+            {/* DETALHES DO MÓDULO */}
+            <section className="mb-8 border border-[#26364D] bg-[#0B1524]">
+              <div className="border-b border-[#26364D] bg-[#111D30] p-6">
+                <p className="mb-3 text-xs tracking-widest text-[#19C8F5]">
+                  MODULE // {String(moduloSelecionado.id).padStart(2, "0")}
+                </p>
+
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <h2 className="text-3xl font-bold">
+                      {moduloSelecionado.titulo}
+                    </h2>
+
+                    <p className="mt-2 text-xs tracking-widest text-[#8FA3BC]">
+                      {moduloSelecionado.categoria}
                     </p>
                   </div>
-                )}
-              </article>
-            </div>
-          </div>
-        )}
-      </section>
 
-      <footer className="mx-auto mt-12 max-w-6xl border-t border-gray-800 pt-5 text-[10px] tracking-widest text-gray-600">
-        SECURITY_SMART // LEARN · PRACTICE · PROGRESS
-      </footer>
+                  <span className="border border-[#19C8F5]/40 px-3 py-2 text-xs text-[#19C8F5]">
+                    {moduloSelecionado.nivel}
+                  </span>
+                </div>
+              </div>
+
+              <div className="p-6">
+                <p className="max-w-3xl text-sm leading-7 text-[#A8B8CC]">
+                  {moduloSelecionado.descricao}
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-4 text-xs text-[#8FA3BC]">
+                  <span>{moduloSelecionado.aulas.length} AULAS</span>
+                  <span>•</span>
+                  <span>{moduloSelecionado.duracao}</span>
+                </div>
+              </div>
+            </section>
+
+            {/* LISTA DE AULAS */}
+            <section className="mb-8">
+              <div className="mb-5">
+                <p className="text-xs tracking-widest text-[#19C8F5]">
+                  COURSE CONTENT
+                </p>
+
+                <h2 className="mt-2 text-xl font-bold">
+                  Conteúdo do módulo
+                </h2>
+              </div>
+
+              <div className="space-y-3">
+                {moduloSelecionado.aulas.map((aula, index) => (
+                  <button
+                    key={aula.titulo}
+                    onClick={() =>
+                      setAulaSelecionada(
+                        aulaSelecionada === index ? null : index
+                      )
+                    }
+                    className={`w-full border p-5 text-left transition ${
+                      aulaSelecionada === index
+                        ? "border-[#19C8F5] bg-[#111D30]"
+                        : "border-[#26364D] bg-[#0B1524] hover:border-[#19C8F5]/50"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <div className="flex items-center gap-4">
+                        <span className="flex h-9 w-9 items-center justify-center border border-[#26364D] text-sm text-[#19C8F5]">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+
+                        <div>
+                          <h3 className="font-bold">
+                            {aula.titulo}
+                          </h3>
+
+                          <p className="mt-1 text-xs text-[#8FA3BC]">
+                            {aula.duracao}
+                          </p>
+                        </div>
+                      </div>
+
+                      <span className="text-xs text-[#19C8F5]">
+                        {aulaSelecionada === index ? "−" : "+"}
+                      </span>
+                    </div>
+
+                    {aulaSelecionada === index && (
+                      <div className="mt-5 border-t border-[#26364D] pt-4">
+                        <p className="text-sm leading-6 text-[#A8B8CC]">
+                          {aula.descricao}
+                        </p>
+
+                        <p className="mt-3 text-xs text-[#52647B]">
+                          CONTEÚDO EDUCACIONAL // AULA {index + 1}
+                        </p>
+                      </div>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* DESAFIO */}
+            <section className="border border-[#19C8F5]/30 bg-[#0B1524] p-6">
+              <div className="flex flex-wrap items-center justify-between gap-5">
+                <div>
+                  <p className="text-xs tracking-widest text-[#19C8F5]">
+                    KNOWLEDGE CHECK
+                  </p>
+
+                  <h2 className="mt-2 text-xl font-bold">
+                    Teste seus conhecimentos
+                  </h2>
+
+                  <p className="mt-2 text-sm text-[#8FA3BC]">
+                    Aplique o que aprendeu em um desafio interativo.
+                  </p>
+                </div>
+
+                <button
+                  onClick={onAbrirDesafio}
+                  className="bg-[#19C8F5] px-6 py-3 text-sm font-bold tracking-wider text-[#080C14] transition hover:bg-[#7BE3FF]"
+                >
+                  INICIAR DESAFIO →
+                </button>
+              </div>
+            </section>
+          </>
+        )}
+
+        <footer className="mt-10 text-center text-xs tracking-wider text-[#52647B]">
+          SECURITY_SMART // LEARN // PRACTICE // PROTECT
+        </footer>
+      </div>
     </main>
   )
 }

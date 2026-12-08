@@ -1,11 +1,22 @@
+
 @import "tailwindcss";
 
 :root {
   font-family: "Courier New", monospace;
-  color: #f5f5f5;
-  background: #050505;
+  color: #151A18;
+  background: #F7F8FA;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
+  --background: #F7F8FA;
+  --text: #151A18;
+  --text-muted: #5C6862;
+  --accent: #087F5B;
+  --accent-bg: #D9F0E5;
+  --accent-border: #087F5B;
+  --border: #DCE4DF;
+  --social-bg: #EAF0EC;
+  --text-h: #151A18;
 }
 
 * {
@@ -13,30 +24,24 @@
 }
 
 html {
-  background: #050505;
+  background: #F7F8FA;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-
   background:
-    linear-gradient(
-      rgba(255, 255, 255, 0.025) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.025) 1px,
-      transparent 1px
-    ),
-    #050505;
-
+    linear-gradient(rgba(8, 127, 91, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 127, 91, 0.035) 1px, transparent 1px),
+    #F7F8FA;
   background-size: 40px 40px;
 }
 
 button,
-input {
+input,
+textarea,
+select {
   font-family: inherit;
 }
+        
